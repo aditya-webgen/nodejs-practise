@@ -1,22 +1,22 @@
-let http = require('http');
-
+// let http = require('http');
+import http from 'http';
+import fs from 'fs';
 let server = http.createServer((req,res)=>{
-    // res.end('Hello World');
-    // console.log(req.url);
-    
-    if(req.url == '/'){
-        res.end("<h1>hello World</h1>");
+    if(req.url == '/save'){
+        fs.writeFileSync("demo.txt", "<h1>Hello World</h1>");
+        res.end("<h1>Data Write...</h1>");
     }
-    else if(req.url == '/about-us'){
-        res.end("<h1>This is about us page</h1>");
+    else if(req.url == '/read'){
+        let data = fs.readFileSync("demo.txt", "utf-8");
+        res.end(data);
     }
-    else if(req.url == "/data"){
-        let obj = [
-            { name: "John Doe", age: 30, city: "New York" },
-            { name: "Jane Smith", age: 25, city: "Los Angeles" },
-            { name: "Mike Johnson", age: 35, city: "Chicago" } 
-        ];
-        res.end(JSON.stringify(obj));
+    else if(req.url == '/update'){
+        fs.appendFileSync("demo.txt", "<h2>Hello Update File</h2>");
+        res.end("<h1>Data Update...</h1>");
+    }
+    else if(req.url == '/delete'){
+        fs.unlinkSync("demo.txt");
+        res.end("<h1>Data Delete...</h1>");
     }
 });
 
