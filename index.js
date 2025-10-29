@@ -1,7 +1,13 @@
 // let http = require('http');
 import http from 'http';
 import fs from 'fs';
+import url from 'url';
 let server = http.createServer((req,res)=>{
+    let parseUrl = url.parse(req.url, true);
+    console.log(parseUrl);
+    console.log("Name",parseUrl.query.name);
+    res.end("<h1>URL Module</h1>");
+    
     if(req.url == '/save'){
         fs.writeFileSync("demo.txt", "<h1>Hello World</h1>");
         res.end("<h1>Data Write...</h1>");
